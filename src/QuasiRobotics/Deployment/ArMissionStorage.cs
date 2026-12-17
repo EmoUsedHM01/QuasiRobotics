@@ -29,9 +29,10 @@ public sealed class ArMissionStorage : MonoBehaviour
     }
     private void ConfigureEquipment()
     {
-        foreach (string prefix in new[] { "_", "_ally" })
+        // The window has one set of equipment slots for enemies and allies alike.
+        foreach (string prefix in new[] { "_" })
         {
-            string Name(string part) => prefix == "_" ? "_" + char.ToLowerInvariant(part[0]) + part.Substring(1) : prefix + part;
+            string Name(string part) => "_" + char.ToLowerInvariant(part[0]) + part.Substring(1);
             ItemSlot Get(string part) => Traverse.Create(window).Field<ItemSlot>(Name(part)).Value;
             var vest = Get("VestSlot");
             var pack = Get("BackpackSlot");
@@ -216,11 +217,6 @@ public static class ArMissionStorageRefreshPatch
 {
     [HarmonyTranspiler] public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) => ArMissionStorage.PreserveStorage(instructions);
     [HarmonyPostfix] public static void Postfix(MonsterInspectWindow __instance) => __instance.GetComponent<ArMissionStorage>()?.Refresh();
-}
-[HarmonyPatch(typeof(MonsterInspectWindow), "RefreshAllySlots")]
-public static class ArMissionAllyEquipmentPatch
-{
-    [HarmonyPostfix] public static void Postfix(MonsterInspectWindow __instance) => __instance.GetComponent<ArMissionStorage>()?.RefreshEquipment();
 }
 [HarmonyPatch(typeof(MonsterInspectWindow), "RefreshEnemySlots")]
 public static class ArMissionEquipmentPatch

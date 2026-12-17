@@ -16,7 +16,7 @@ public static class PackageMergePatch
     }
 }
 
-// Arsenal.Configure/FixStacksCount normally restores the record's stack limit.
+// Storages set the stack limit from the record whenever an item is put in.
 [HarmonyPatch(typeof(PickupItem), nameof(PickupItem.SetMaxStack))]
 public static class PackageStackLimitPatch
 {

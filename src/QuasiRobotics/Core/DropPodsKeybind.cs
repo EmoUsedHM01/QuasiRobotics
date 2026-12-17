@@ -79,7 +79,7 @@ public static class DropPodsKeybind
             var placeholder = __result.GetComponentsInChildren<TextMeshProUGUI>(true)
                 .FirstOrDefault(t => string.Equals(t.text?.Trim(), McmPlaceholder, StringComparison.OrdinalIgnoreCase));
             var key = SingletonMonoBehaviour<InputController>.Instance?.GetKey(KeyId);
-            var page = Object.FindObjectOfType<KeybindingPage>(true);
+            var page = Object.FindAnyObjectByType<KeybindingPage>(FindObjectsInactive.Include);
             var pool = page == null ? null : RobotRosterView.Field<Pool>(page, "_gameKeyPanelsPool");
             if (placeholder == null || key == null || pool?.prefab == null)
             {

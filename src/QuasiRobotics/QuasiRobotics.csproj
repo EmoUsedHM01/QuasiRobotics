@@ -6,6 +6,10 @@
     <Product>QuasiRobotics</Product>
     <Description>Register, equip and deploy AR robots alongside your operators.</Description>
     <ComVisible>false</ComVisible>
+    <!-- Unity 6: compile against the game's own runtime libraries (they have Span and
+         .NET Standard 2.1), not the stock .NET Framework 4.8 reference assemblies. -->
+    <FrameworkPathOverride>$(QuasimorphManaged)</FrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
     <!-- Release builds copy the mod into LocalUserPresets for testing. Pass -p:Deploy=false to skip. -->
     <Deploy Condition="'$(Deploy)' == '' and '$(Configuration)' == 'Release'">true</Deploy>
     <WorkshopDir>$(RepoRoot)workshop\</WorkshopDir>
@@ -16,6 +20,7 @@
     <EmbeddedResource Include="..\..\Localization\*.json" LogicalName="QuasiRobotics.Localization.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="netstandard"><HintPath>$(QuasimorphManaged)\netstandard.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp"><HintPath>$(QuasimorphManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(QuasimorphManaged)\0Harmony.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Newtonsoft.Json"><HintPath>$(QuasimorphManaged)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
@@ -27,7 +32,7 @@
     <Reference Include="UnityEngine.UIModule"><HintPath>$(QuasimorphManaged)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UI"><HintPath>$(QuasimorphManaged)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="MCM"><HintPath>$(McmDir)\MCM.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Cinemachine"><HintPath>$(QuasimorphManaged)\Cinemachine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Cinemachine"><HintPath>$(QuasimorphManaged)\Unity.Cinemachine.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.TextMeshPro"><HintPath>$(QuasimorphManaged)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 

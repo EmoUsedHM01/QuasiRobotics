@@ -18,9 +18,14 @@ partial class Program
     {
         AppDomain.CurrentDomain.AssemblyResolve += (s,e) => {
             string name=new AssemblyName(e.Name).Name+".dll";
-            foreach(string dir in new[]{@"C:\Program Files (x86)\Steam\steamapps\common\Quasimorph\Quasimorph_Data\Managed",
-                @"C:\Program Files (x86)\Steam\steamapps\workshop\content\2059170\3469678797"})
+            // QUASIMORPH_MANAGED / QUASIMORPH_MCM override the default Steam paths.
+            foreach(string dir in new[]{Environment.GetEnvironmentVariable("QUASIMORPH_MANAGED"),Environment.GetEnvironmentVariable("QUASIMORPH_MCM"),
+                @"C:\Program Files (x86)\Steam\steamapps\common\Quasimorph\Quasimorph_Data\Managed",
+                @"C:\Program Files (x86)\Steam\steamapps\workshop\content\2059170\3469678797",
+                @"C:\Steam\steamapps\common\Quasimorph\Quasimorph_Data\Managed",
+                @"C:\Steam\steamapps\workshop\content\2059170\3469678797"})
             {
+                if(string.IsNullOrEmpty(dir)) continue;
                 string p=Path.Combine(dir,name);
                 if(File.Exists(p)) return Assembly.LoadFrom(p);
             }
@@ -53,6 +58,8 @@ partial class Program
         AccessTools.Property(typeof(Data),"Items").SetValue(null,items);
         AccessTools.Field(typeof(SingletonMonoBehaviour<ItemFactory>),"s_instance").SetValue(null,FormatterServices.GetUninitializedObject(typeof(ItemFactory)));
         harmony.Patch(AccessTools.Method(typeof(ItemFactory),"GetGameTimeNow"),prefix:new HarmonyMethod(typeof(Program),nameof(TestTime)));
+        // Storages now ask ItemFactory for the stack limit (difficulty preset); use the record's own.
+        harmony.Patch(AccessTools.Method(typeof(ItemFactory),"GetMaxStackSize",new[]{typeof(IStackableRecord)}),prefix:new HarmonyMethod(typeof(Program),nameof(TestMaxStack)));
         MissionStorageTests(harmony);
         EquipmentTests(items);
         RobotTests(harmony);
@@ -115,6 +122,15 @@ partial class Program
         }
         Console.WriteLine("PASS: "+checks+" checks: native merge, stack limits, save/load, edited contents, clone isolation, robot roster conversion/persistence/names/fixed rank, runtime lock and hook targets.");
     }
+    // Unity 6 game methods can call engine internals (ECalls), which .NET cannot run
+    // outside the game. Harmony has already bound the patch signature by the time it
+    // reports that, so for a signature check it counts as a pass.
+    static void PatchSignature(Harmony harmony, Type type)
+    {
+        try { harmony.CreateClassProcessor(type).Patch(); }
+        catch (HarmonyException ex) when (ex.InnerException is System.Security.SecurityException se && se.Message.Contains("ECall")) { }
+    }
+    static bool TestMaxStack(IStackableRecord stackable, ref short __result) { __result=stackable==null?(short)1:stackable.MaxStack; return false; }
     static void MissionStorageTests(Harmony harmony)
     {
         var inv=new Inventory(6,12,7,Inventory.BackpackMode.Normal,true);

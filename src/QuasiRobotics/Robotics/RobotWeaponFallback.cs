@@ -86,15 +86,15 @@ public static class RobotWeaponFallbackTurnPatch
     }
 }
 
-// The attack state re-picks a weapon every action point and only looks at the
-// slot items, so it can pick the dry gun again.
-[HarmonyPatch(typeof(FightState), "PickBestWeapon", new[] { typeof(CellPosition) })]
+// At the end of each turn the AI scores its weapon slots and switches to the
+// best one, which can be the dry gun again. Re-check robots right after.
+[HarmonyPatch(typeof(AiBehaviour), nameof(AiBehaviour.RefreshWeaponSlot))]
 public static class RobotWeaponFallbackPickPatch
 {
     [HarmonyPostfix]
-    public static void Postfix(Monster ____owner)
+    public static void Postfix(AiBehaviour __instance)
     {
-        try { RobotWeaponFallback.Apply(____owner); }
+        try { RobotWeaponFallback.Apply(__instance.Monster); }
         catch (Exception ex) { Plugin.Logger.LogException(ex); }
     }
 }

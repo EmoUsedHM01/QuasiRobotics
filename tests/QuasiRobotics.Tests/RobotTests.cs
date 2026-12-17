@@ -17,7 +17,7 @@ partial class Program
     static PickupItem RobotPackage(short count)
     {
         var item=Item("ar_test",count);
-        var device=new PlaceableDeviceRecord { TargetObjectId="cyborg_battle" };
+        var device=new PlaceableDeviceRecord { TargetObjectId="cyborg_battle", MaxStack=20 };
         AccessTools.Property(typeof(PlaceableDeviceRecord),"Usage").SetValue(device, Enum.Parse(AccessTools.Property(typeof(PlaceableDeviceRecord),"Usage").PropertyType,"AllySpawn"));
         item.Add(device,true);
         return item;

@@ -194,7 +194,7 @@ public sealed class RobotRosterView : MonoBehaviour
         if (caption != null)
         {
             caption.text = text;
-            caption.enableWordWrapping = false;
+            caption.textWrappingMode = TextWrappingModes.NoWrap;
             caption.overflowMode = TextOverflowModes.Ellipsis;
             caption.rectTransform.anchorMin = Vector2.zero; caption.rectTransform.anchorMax = Vector2.one;
             caption.rectTransform.offsetMin = new Vector2(4, 0); caption.rectTransform.offsetMax = new Vector2(-4, 0);
@@ -296,12 +296,12 @@ public sealed class RobotRosterView : MonoBehaviour
         SetRobotHeadIcon(Field<Image>(panel, "_rankIcon"), record.Data);
         var name = Field<TextMeshProUGUI>(panel, "_mercName");
         name.text = record.DisplayName; name.richText = false;
-        name.enableWordWrapping = false; name.overflowMode = TextOverflowModes.Ellipsis;
+        name.textWrappingMode = TextWrappingModes.NoWrap; name.overflowMode = TextOverflowModes.Ellipsis;
         name.rectTransform.anchorMin = new Vector2(0, .5f); name.rectTransform.anchorMax = new Vector2(1, .5f);
         name.rectTransform.offsetMin = new Vector2(43, -5); name.rectTransform.offsetMax = new Vector2(-80, 15);
         var subtitle = Field<TextMeshProUGUI>(panel, "_mercClass");
         subtitle.text = record.Subtitle(spaceTime.Time);
-        subtitle.enableWordWrapping = false;
+        subtitle.textWrappingMode = TextWrappingModes.NoWrap;
         subtitle.overflowMode = TextOverflowModes.Ellipsis;
         subtitle.rectTransform.anchorMin = subtitle.rectTransform.anchorMax = new Vector2(0, .5f);
         subtitle.rectTransform.anchorMax = new Vector2(1, .5f);

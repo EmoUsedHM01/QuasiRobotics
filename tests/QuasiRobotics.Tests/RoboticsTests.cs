@@ -299,10 +299,10 @@ partial class Program
         Check(VisibleAugmentsCompat.Erases(VisibleAugmentsCompat.Arms,VisibleAugmentsCompat.Arms) && !VisibleAugmentsCompat.Erases(VisibleAugmentsCompat.Arms|VisibleAugmentsCompat.Chest,VisibleAugmentsCompat.Arms) && VisibleAugmentsCompat.Erases(VisibleAugmentsCompat.Arms|VisibleAugmentsCompat.Chest,VisibleAugmentsCompat.Arms|VisibleAugmentsCompat.Chest) && !VisibleAugmentsCompat.Erases(0,63),"robot skin texels are erased only when every part using them is covered");
         Check(!RobotDeployment.Placed(new CellPosition(0,0),true) && !RobotDeployment.Placed(new CellPosition(12,30),false) && RobotDeployment.Placed(new CellPosition(12,30),true) && RobotDeployment.Placed(new CellPosition(0,5),true),"robots wait to land until the operator stands on a real floor tile");
         var rules=new[]{
-            new Cinemachine.CinemachineBlenderSettings.CustomBlend{m_From="**ANY CAMERA**",m_To="navigation"},
-            new Cinemachine.CinemachineBlenderSettings.CustomBlend{m_From="**ANY CAMERA**",m_To="hangar"}};
+            new Unity.Cinemachine.CinemachineBlenderSettings.CustomBlend{From="**ANY CAMERA**",To="navigation"},
+            new Unity.Cinemachine.CinemachineBlenderSettings.CustomBlend{From="**ANY CAMERA**",To="hangar"}};
         var mirrored=RoboticsModule.MirroredBlends(rules,"navigation","navigation_robotics");
-        Check(mirrored.Count==1 && mirrored[0].m_From=="**ANY CAMERA**" && mirrored[0].m_To=="navigation_robotics","Robotics camera gets the same glide rules as the room it copies");
+        Check(mirrored.Count==1 && mirrored[0].From=="**ANY CAMERA**" && mirrored[0].To=="navigation_robotics","Robotics camera gets the same glide rules as the room it copies");
         Check(RobotMissionResultPatch.Returns(GameFinishedReason.MissionFinished,false,true)
             && RobotMissionResultPatch.Returns(GameFinishedReason.MissionFinished,true,false)
             && !RobotMissionResultPatch.Returns(GameFinishedReason.MissionFinished,false,false)

@@ -99,7 +99,7 @@ public static class ForceAttackInputPatch
             var input = SingletonMonoBehaviour<InputController>.Instance;
             if ((object)input == null) return;
             ForceAttack.OnInput(input.IsKeyDown(ForceAttack.AttackKey),
-                input.IsKeyDown("PrimaryCursorAction") || input.IsKeyDown("Shoot"));
+                input.IsKeyDown("PrimaryCursorAction") || input.IsKeyDown("Aim"));
         }
         catch (Exception)
         {

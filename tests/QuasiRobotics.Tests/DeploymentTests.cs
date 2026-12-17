@@ -167,7 +167,7 @@ partial class Program
             typeof(RobotCorpseInventoryPatch),typeof(RobotCorpseIdentityPatch),typeof(RobotResurrectionPatch),
             typeof(RobotDepartureScreenPatch)})
         {
-            harmony.CreateClassProcessor(type).Patch();
+            PatchSignature(harmony,type);
             Check(true,"Harmony compiles patch signature: "+type.Name);
         }
         Check(!(bool)AccessTools.Method(typeof(FinishGamePackPatch),"Pack").Invoke(null,new object[]{loadedLive}),

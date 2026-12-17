@@ -85,10 +85,10 @@ public static class RobotPicker
         RobotRosterView.SetRobotHeadIcon(Field<Image>(panel, "_rankIcon"), record.Data);
         var name = Field<TextMeshProUGUI>(panel, "_mercName");
         name.text = record.DisplayName; name.richText = false;
-        name.enableWordWrapping = false; name.overflowMode = TextOverflowModes.Ellipsis;
+        name.textWrappingMode = TextWrappingModes.NoWrap; name.overflowMode = TextOverflowModes.Ellipsis;
         var subtitle = Field<TextMeshProUGUI>(panel, "_mercClass");
         subtitle.text = record.Subtitle(spaceTime.Time);
-        subtitle.enableWordWrapping = false; subtitle.overflowMode = TextOverflowModes.Ellipsis;
+        subtitle.textWrappingMode = TextWrappingModes.NoWrap; subtitle.overflowMode = TextOverflowModes.Ellipsis;
         Field<MercenaryTooltipHandler>(panel, "_mercenaryTooltipHandler").enabled = false;
         var rankTooltip = AccessTools.Field(typeof(MercenaryPanel), "_rankTooltipHandler")?.GetValue(panel) as Behaviour;
         if (rankTooltip != null) rankTooltip.enabled = false;

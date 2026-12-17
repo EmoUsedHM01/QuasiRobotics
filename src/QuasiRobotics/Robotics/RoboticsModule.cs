@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using MGSC;
-using Cinemachine;
+using Unity.Cinemachine;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -250,19 +250,19 @@ public static class RoboticsModule
 
     public static void MirrorBlends(CinemachineBlenderSettings settings, string from, string to)
     {
-        if (settings?.m_CustomBlends == null) return;
-        var blends = settings.m_CustomBlends.ToList();
-        if (blends.Any(b => b.m_From == to || b.m_To == to)) return;
-        blends.AddRange(MirroredBlends(settings.m_CustomBlends, from, to));
-        settings.m_CustomBlends = blends.ToArray();
+        if (settings?.CustomBlends == null) return;
+        var blends = settings.CustomBlends.ToList();
+        if (blends.Any(b => b.From == to || b.To == to)) return;
+        blends.AddRange(MirroredBlends(settings.CustomBlends, from, to));
+        settings.CustomBlends = blends.ToArray();
     }
     public static List<CinemachineBlenderSettings.CustomBlend> MirroredBlends(
         IEnumerable<CinemachineBlenderSettings.CustomBlend> blends, string from, string to) =>
-        blends.Where(b => b.m_From == from || b.m_To == from).Select(b => new CinemachineBlenderSettings.CustomBlend
+        blends.Where(b => b.From == from || b.To == from).Select(b => new CinemachineBlenderSettings.CustomBlend
         {
-            m_From = b.m_From == from ? to : b.m_From,
-            m_To = b.m_To == from ? to : b.m_To,
-            m_Blend = b.m_Blend,
+            From = b.From == from ? to : b.From,
+            To = b.To == from ? to : b.To,
+            Blend = b.Blend,
         }).ToList();
 
     public static void EnsureRoom(Spaceship ship)
@@ -291,7 +291,7 @@ public static class RoboticsModule
             // navigation" and so on). Give the copy the same rules as the room
             // it was copied from, or the view cuts into Robotics.
             var brain = RobotRosterView.Field<CinemachineBrain>(manager, "_cinemachineBrain");
-            MirrorBlends(brain != null ? brain.m_CustomBlends : null, source.gameObject.name, copy.name);
+            MirrorBlends(brain != null ? brain.CustomBlends : null, source.gameObject.name, copy.name);
             copy.transform.position += anchor.position - nearest.Value.position;
             cameras[ModuleId] = copy.GetComponent(source.GetType());
         }

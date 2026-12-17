@@ -6,6 +6,8 @@
     <LangVersion>latest</LangVersion>
     <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
     <QuasimorphDir Condition="'$(QuasimorphDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Quasimorph</QuasimorphDir>
+    <!-- Steam library on C:\Steam instead of Program Files. -->
+    <QuasimorphDir Condition="!Exists('$(QuasimorphDir)') and Exists('C:\Steam\steamapps\common\Quasimorph')">C:\Steam\steamapps\common\Quasimorph</QuasimorphDir>
     <QuasimorphManaged>$(QuasimorphDir)\Quasimorph_Data\Managed</QuasimorphManaged>
     <QuasimorphWorkshop Condition="'$(QuasimorphWorkshop)' == ''">$(QuasimorphDir)\..\..\workshop\content\2059170</QuasimorphWorkshop>
     <!-- Mod Configuration Menu (Workshop 3469678797), a manifest dependency. -->
